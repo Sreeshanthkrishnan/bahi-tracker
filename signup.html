@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Bahi Pocket Pacing App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-cream">
+
+  <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 20px;">
+    <div class="clay-card" style="max-width: 480px; width: 100%; text-align: center; background-color: var(--white); padding: 32px 24px; box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--border-color);">
+      
+      <!-- App Branding Logo header -->
+      <div style="margin-bottom: 24px; display: flex; flex-direction: column; align-items: center;">
+        <svg viewBox="0 0 512 512" style="width: 64px; height: 64px; fill: var(--accent-terracotta); filter: drop-shadow(3px 3px 0px var(--text-dark)); margin-bottom: 8px;">
+          <path d="M424 236.4c-6.8 0-13.3 1-19.5 2.8C382.7 137.9 297.2 64 192 64 86 64 0 150 0 256c0 58.7 26.5 111.1 68.5 146.4L51.2 448c-3.1 6.2-.5 13.8 5.7 16.9 2.1 1 4.3 1.5 6.5 1.5 4.3 0 8.5-2 11-5.7l22.6-33.9c14.2 5.5 29.3 9.4 45 11.4l12.7 38c2.1 6.2 8.7 9.8 14.9 8.2 6.7-1.5 10.8-8.2 9.3-14.9l-11.6-34.9c9.3.4 18.7.6 28.2.6s18.9-.2 28.2-.6l-11.6 34.9c-1.5 6.7 2.6 13.4 9.3 14.9 1 .2 2.1.3 3.1.3 5.4 0 10.4-3.6 11.8-8.5l12.7-38c15.7-2 30.8-5.9 45-11.4l22.6 33.9c2.5 3.7 6.7 5.7 11 5.7 2.2 0 4.4-.5 6.5-1.5 6.2-3.1 8.8-10.7 5.7-16.9l-17.3-45.6c42-35.3 68.5-87.7 68.5-146.4 0-8.2-.5-16.3-1.5-24.3 16.7 2.8 33.9-1.8 46.5-12.8 16.3-14.2 21.6-37.4 12.8-56.9-4.2-9.4-12.2-16.4-21.7-19.7 0-.7.1-1.3.1-2 0-9.9-8.1-18-18-18zm-248 75.6c-13.3 0-24-10.7-24-24s10.7-24 24-24 24 10.7 24 24-10.7 24-24 24z"/>
+        </svg>
+        <h2 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary-teal); margin: 0;">Welcome to Bahi</h2>
+        <p style="color: var(--text-light); font-size: 0.95rem; margin-top: 6px;">Create your Bahi pocket money profile</p>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="standalone-signup-form" style="display: flex; flex-direction: column; gap: 16px;">
+        
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="signup-username">Username</label>
+          <input type="text" id="signup-username" class="form-input" placeholder="e.g. rahul_sharma" required style="width: 100%;">
+        </div>
+
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="signup-password">Password</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="password" id="signup-password" class="form-input" placeholder="Create password" required style="flex: 1;">
+            <button type="button" class="clay-button btn-outline toggle-pass-btn" data-target="signup-password" style="padding: 10px; line-height: 1; cursor: pointer; box-shadow: 2px 2px 0px var(--border-color);">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="signup-confirm-password">Confirm Password</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="password" id="signup-confirm-password" class="form-input" placeholder="Confirm password" required style="flex: 1;">
+            <button type="button" class="clay-button btn-outline toggle-pass-btn" data-target="signup-confirm-password" style="padding: 10px; line-height: 1; cursor: pointer; box-shadow: 2px 2px 0px var(--border-color);">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="signup-allowance">Monthly Allowance Pocket Money (₹)</label>
+          <input type="number" id="signup-allowance" class="form-input" placeholder="e.g. 5000" min="500" max="50000" required style="width: 100%;">
+        </div>
+
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="signup-cycle-length">Budget Cycle Duration (Days)</label>
+          <input type="number" id="signup-cycle-length" class="form-input" placeholder="e.g. 30" min="1" max="365" value="30" required style="width: 100%;">
+        </div>
+
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="signup-cycle-start-date">Cycle Start Date (Calendar)</label>
+          <input type="date" id="signup-cycle-start-date" class="form-input" required style="width: 100%;">
+        </div>
+
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="signup-location">Your City / Location</label>
+          <select id="signup-location" class="form-select" required style="width: 100%;">
+            <option value="bengaluru" selected>Bengaluru 🌿 (Base)</option>
+            <option value="mumbai">Mumbai 🌊 (Premium Fares)</option>
+            <option value="delhi">Delhi NCR 🏛️ (Metro Transit)</option>
+            <option value="hyderabad">Hyderabad 🕌 (Deccan Savings)</option>
+            <option value="chennai">Chennai 🏖️ (Coastal Rates)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="signup-avatar-color">Choose theme color</label>
+          <select id="signup-avatar-color" class="form-select" required style="width: 100%;">
+            <option value="#f5a623">Mustard Gold 🟡</option>
+            <option value="#d95d39">Terracotta Rust 🔴</option>
+            <option value="#188c83" selected>Deep Teal 🟢</option>
+          </select>
+        </div>
+
+        <button type="submit" class="clay-button btn-teal" style="width: 100%; margin-top: 10px; font-size: 1.1rem; padding: 12px; cursor: pointer; box-shadow: 3px 3px 0px var(--border-color);">Create Account & Start 🚀</button>
+      </form>
+
+      <!-- Footer switch links -->
+      <div style="margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--gray-light); font-size: 0.9rem; color: var(--text-light);">
+        Already have an account? <a href="login.html" style="color: var(--primary-teal); font-weight: bold; text-decoration: underline;">Log In</a>
+      </div>
+      
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'bahi_app_state_theme_login';
+      
+
+
+      // Initialize start date input
+      const dateInput = document.getElementById('signup-cycle-start-date');
+      if (dateInput) {
+        const todayStr = new Date().toISOString().split('T')[0];
+        dateInput.value = todayStr;
+        dateInput.max = todayStr;
+      }
+
+      // Password visibility toggles
+      document.querySelectorAll('.toggle-pass-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-target');
+          const input = document.getElementById(targetId);
+          if (input) {
+            if (input.type === 'password') {
+              input.type = 'text';
+              btn.textContent = '🔒';
+            } else {
+              input.type = 'password';
+              btn.textContent = '👁️';
+            }
+          }
+        });
+      });
+
+      const signupForm = document.getElementById('standalone-signup-form');
+      signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const usernameVal = document.getElementById('signup-username').value.trim();
+        const passwordVal = document.getElementById('signup-password').value.trim();
+        const confirmPasswordVal = document.getElementById('signup-confirm-password').value.trim();
+        const allowanceVal = parseInt(document.getElementById('signup-allowance').value, 10);
+        const cycleVal = parseInt(document.getElementById('signup-cycle-length').value, 10);
+        const cycleStartDateVal = document.getElementById('signup-cycle-start-date').value;
+        const locationVal = document.getElementById('signup-location').value;
+        const avatarVal = document.getElementById('signup-avatar-color').value;
+
+        if (!usernameVal || !passwordVal || !confirmPasswordVal || !allowanceVal || !cycleVal || !cycleStartDateVal || !locationVal || !avatarVal) {
+          alert("Please fill in all form details to register.");
+          return;
+        }
+
+        if (passwordVal !== confirmPasswordVal) {
+          alert("Passwords do not match. Please verify!");
+          return;
+        }
+
+        const state = {
+          username: usernameVal,
+          password: passwordVal,
+          allowance: allowanceVal,
+          cycleLength: cycleVal,
+          location: locationVal,
+          avatarColor: avatarVal,
+          theme: "light",
+          cycleStartDate: new Date(cycleStartDateVal).toISOString(),
+          hasCompletedOnboarding: true,
+          bills: [
+            { id: 'b1', name: "Mobile Recharge", cost: 299, active: true },
+            { id: 'b2', name: "Gym Membership", cost: 999, active: false }
+          ],
+          jars: [
+            { id: 'j1', name: "Trip to Goa 🏖️", target: 8000, saved: 500 },
+            { id: 'j2', name: "New Sneakers 👟", target: 4000, saved: 0 }
+          ],
+          logs: [
+            { 
+              id: 'l1', 
+              type: 'spend', 
+              date: new Date(cycleStartDateVal).toISOString(), // Map default spent log to cycle start date
+              amount: 150, 
+              label: "College Canteen Groceries", 
+              category: "food" 
+            },
+            { 
+              id: 'l2', 
+              type: 'income', 
+              date: new Date(cycleStartDateVal).toISOString(), // Map allowance boost to cycle start date
+              amount: 2000, 
+              label: "Pocket Money Allowance Boost", 
+              category: "income", 
+              source: "parents" 
+            }
+          ],
+          roundUpActive: false
+        };
+
+        const USERS_DB_KEY = 'bahi_users_db';
+        const ACTIVE_USER_KEY = 'bahi_active_username';
+
+        let db = {};
+        const dbRaw = localStorage.getItem(USERS_DB_KEY);
+        if (dbRaw) {
+          try {
+            db = JSON.parse(dbRaw) || {};
+          } catch (e) {
+            console.error("Error reading users db", e);
+          }
+        }
+
+        const usernameKey = usernameVal.toLowerCase();
+        if (db[usernameKey]) {
+          alert("Username is already registered. Please choose another username!");
+          return;
+        }
+
+        db[usernameKey] = state;
+        localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
+        sessionStorage.setItem(ACTIVE_USER_KEY, usernameVal); // Set active session username
+        window.location.href = 'dashboard.html';
+      });
+
+    });
+  </script>
+</body>
+</html>

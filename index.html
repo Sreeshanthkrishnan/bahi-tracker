@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bahi — Student Pocket Money Manager App</title>
+  <meta name="description" content="Manage your monthly student pocket money cycle, auto-reserve fixed bills like gym & phone plans, calculate your Safe to Spend Today amount, and smash savings goals.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo" id="logo-brand">
+        <!-- SVG Piggy Bank Logo -->
+        <svg viewBox="0 0 512 512">
+          <path d="M424 236.4c-6.8 0-13.3 1-19.5 2.8C382.7 137.9 297.2 64 192 64 86 64 0 150 0 256c0 58.7 26.5 111.1 68.5 146.4L51.2 448c-3.1 6.2-.5 13.8 5.7 16.9 2.1 1 4.3 1.5 6.5 1.5 4.3 0 8.5-2 11-5.7l22.6-33.9c14.2 5.5 29.3 9.4 45 11.4l12.7 38c2.1 6.2 8.7 9.8 14.9 8.2 6.7-1.5 10.8-8.2 9.3-14.9l-11.6-34.9c9.3.4 18.7.6 28.2.6s18.9-.2 28.2-.6l-11.6 34.9c-1.5 6.7 2.6 13.4 9.3 14.9 1 .2 2.1.3 3.1.3 5.4 0 10.4-3.6 11.8-8.5l12.7-38c15.7-2 30.8-5.9 45-11.4l22.6 33.9c2.5 3.7 6.7 5.7 11 5.7 2.2 0 4.4-.5 6.5-1.5 6.2-3.1 8.8-10.7 5.7-16.9l-17.3-45.6c42-35.3 68.5-87.7 68.5-146.4 0-8.2-.5-16.3-1.5-24.3 16.7 2.8 33.9-1.8 46.5-12.8 16.3-14.2 21.6-37.4 12.8-56.9-4.2-9.4-12.2-16.4-21.7-19.7 0-.7.1-1.3.1-2 0-9.9-8.1-18-18-18zm-248 75.6c-13.3 0-24-10.7-24-24s10.7-24 24-24 24 10.7 24 24-10.7 24-24 24z"/>
+        </svg>
+        <span>bahi</span>
+      </a>
+      
+      <nav class="nav-links" id="desktop-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="faq.html">FAQs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="clay-button btn-outline" id="nav-login-btn">Web App</a>
+        <a href="index.html#download" class="clay-button btn-teal" id="nav-cta-btn">Download</a>
+        
+        <button class="mobile-nav-toggle" id="menu-toggle" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-nav-menu" id="mobile-menu">
+    <a href="index.html" class="mobile-link">Home</a>
+    <a href="about.html" class="mobile-link">About</a>
+    <a href="features.html" class="mobile-link">Features</a>
+    <a href="faq.html" class="mobile-link">FAQs</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+    <a href="login.html" class="clay-button btn-teal mobile-link" style="margin-top: 20px;">Open Web Dashboard</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section-padding">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="clay-badge terracotta">💸 Meet Bahi App</span>
+          <h1 id="hero-headline">Your pocket money, <br><span>finally under control.</span></h1>
+          <p>
+            Bahi calculates your <strong>"Safe to Spend Today"</strong> allowance, auto-reserves money for fixed recharges & fees, and nudges you to save. Custom-made for Indian college cycles.
+          </p>
+          <div class="hero-ctas">
+            <a href="login.html" class="clay-button btn-terracotta" id="hero-cta-get">Open Web App 🚀</a>
+            <a href="#pacer" class="clay-button btn-outline" id="hero-cta-calc">Try Budget Pacer</a>
+          </div>
+        </div>
+        
+        <div class="hero-visual">
+          <!-- Main 3D Mockup Image Generated -->
+          <img src="assets/hero_3d_scene.png" alt="Bahi App Mockup Floating Scene" class="hero-main-img" id="hero-img">
+          
+          <!-- Decorative Floating Claymorphic SVGs/Props -->
+          <div class="floating-prop prop-coin">
+            <svg viewBox="0 0 100 100" fill="var(--accent-gold)" stroke="var(--border-color)" stroke-width="4">
+              <circle cx="50" cy="50" r="40" />
+              <circle cx="50" cy="50" r="30" fill="none" stroke-width="2" stroke-dasharray="4,4"/>
+              <text x="50" y="60" font-family="Fredoka" font-weight="bold" font-size="32" text-anchor="middle" fill="var(--border-color)">₹</text>
+            </svg>
+          </div>
+          <div class="floating-prop prop-rupee">
+            <svg viewBox="0 0 100 100" fill="#a4e4d6" stroke="var(--border-color)" stroke-width="4">
+              <rect x="15" y="25" width="70" height="50" rx="10" />
+              <circle cx="50" cy="50" r="14" fill="none"/>
+              <text x="50" y="58" font-family="Fredoka" font-weight="bold" font-size="24" text-anchor="middle" fill="var(--border-color)">₹</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section section-padding" id="problems">
+      <div class="container text-center">
+        <div class="problem-header">
+          <span class="clay-badge gold">The Mid-Month Struggle is Real</span>
+          <h2>College is fun. Managing allowance isn't.</h2>
+          <p>Spreadsheets are boring, and your bank app doesn't know you need gym money next week. Here is why pocket money vanishes:</p>
+        </div>
+        
+        <div class="problem-grid">
+          <!-- Card 1 -->
+          <div class="problem-card">
+            <div class="problem-icon-wrapper">🍜</div>
+            <h3>The 15th-of-the-month Crunch</h3>
+            <p>You received your allowance on the 1st. By the 15th, you are eating instant noodles and counting loose coins. Bahi paces you so you survive until day 30.</p>
+          </div>
+          
+          <!-- Card 2 -->
+          <div class="problem-card">
+            <div class="problem-icon-wrapper">🏋️‍♂️</div>
+            <h3>Forgotten Fixed Costs</h3>
+            <p>Mobile recharges, Gym membership, and Spotify subscriptions hit unexpectedly. Bahi instantly locks these funds away, keeping them safe from impulse buys.</p>
+          </div>
+          
+          <!-- Card 3 -->
+          <div class="problem-card">
+            <div class="problem-icon-wrapper">🕳️</div>
+            <h3>The Ledger Void</h3>
+            <p>"Where did my ₹5,000 go?" You don't have the energy to log every ₹40 chai. Bahi lets you log expenses in less than 2 seconds, flat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pacer Calculator -->
+    <section class="calculator-section section-padding" id="pacer">
+      <div class="container calc-grid">
+        <div class="calc-intro">
+          <span class="clay-badge">Dynamic Budget Pacer</span>
+          <h2>Calculate your "Safe to Spend Today" amount</h2>
+          <p>
+            Tell us your monthly pocket money allowance and select the fixed bills you pay. We'll show you how much you can actually spend today without going broke by the end of the month.
+          </p>
+          <div class="step-mini-mockup" style="background-color: var(--white); text-align: left;">
+            <p style="color: var(--primary-teal); margin-bottom: 4px;">⚡ How pacing works:</p>
+            <span style="font-size: 0.85rem; color: var(--text-light); font-weight: normal;">
+              Daily Limit = (Allowance - Auto Reserved Bills) / Remaining Days in Cycle. Bahi recalibrates this daily.
+            </span>
+          </div>
+        </div>
+
+        <div class="calc-box">
+          <div class="clay-card">
+            <!-- Allowance Slider -->
+            <div class="calc-input-group">
+              <div class="calc-label-row">
+                <span>Monthly Allowance</span>
+                <span class="calc-amount-bubble" id="allowance-value">₹5,000</span>
+              </div>
+              <input type="range" min="1000" max="15000" step="500" value="5000" class="calc-slider" id="allowance-slider">
+            </div>
+
+            <!-- Fixed Bills Toggles -->
+            <div class="calc-input-group" style="margin-top: 24px;">
+              <div class="calc-label-row">
+                <span>Fixed Monthly Bills</span>
+              </div>
+              <div class="bills-grid">
+                <!-- Gym -->
+                <label class="bill-checkbox-label" id="label-gym">
+                  <input type="checkbox" id="bill-gym" value="999">
+                  <div class="bill-meta">
+                    <span class="bill-icon">🏋️</span>
+                    <span>Gym Fees (₹999)</span>
+                  </div>
+                  <div class="check-indicator"></div>
+                </label>
+                <!-- Mobile Plan -->
+                <label class="bill-checkbox-label" id="label-mobile">
+                  <input type="checkbox" id="bill-mobile" value="299" checked>
+                  <div class="bill-meta">
+                    <span class="bill-icon">📱</span>
+                    <span>Mobile (₹299)</span>
+                  </div>
+                  <div class="check-indicator"></div>
+                </label>
+                <!-- Streaming -->
+                <label class="bill-checkbox-label" id="label-stream">
+                  <input type="checkbox" id="bill-stream" value="199">
+                  <div class="bill-meta">
+                    <span class="bill-icon">🍿</span>
+                    <span>Netflix/Spotify (₹199)</span>
+                  </div>
+                  <div class="check-indicator"></div>
+                </label>
+                <!-- Commute -->
+                <label class="bill-checkbox-label" id="label-metro">
+                  <input type="checkbox" id="bill-metro" value="600">
+                  <div class="bill-meta">
+                    <span class="bill-icon">🚇</span>
+                    <span>Metro/Bus Pass (₹600)</span>
+                  </div>
+                  <div class="check-indicator"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Result Screen Card -->
+          <div class="calc-result-card">
+            <span class="result-title">Safe To Spend Today</span>
+            <div class="result-value-box">
+              <span class="result-value" id="safe-spend-value">₹156</span>
+            </div>
+            <p style="font-size: 0.9rem; opacity: 0.9;">assuming 30 remaining days in cycle</p>
+            <div class="result-advice" id="result-advice-text">
+              Samosa and a nice cutting chai budget is secured. ☕
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section Grid -->
+    <section class="features-section section-padding" id="features">
+      <div class="container">
+        <div class="features-header text-center">
+          <span class="clay-badge terracotta">Packed with features</span>
+          <h2>A wallet cop, ledger, and piggy bank rolled into one</h2>
+          <p>Bahi is designed around Indian college students' spending behavior, focusing on day-to-day choices rather than complex banking terms.</p>
+        </div>
+        
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <div class="feature-card">
+            <div class="feature-img-container">
+              <!-- Using generated 3D image -->
+              <img src="assets/fixed_bills_3d.png" alt="Fixed Bills Earmarking Illustration" class="feature-img">
+            </div>
+            <h3>Autopilot Fixed Bills</h3>
+            <p>Earmark mobile data recharges, subscription fees, and gym memberships on Day 1. Bahi isolates them so you don't accidentally blow them on movie night.</p>
+          </div>
+          
+          <!-- Feature 2 -->
+          <div class="feature-card">
+            <div class="feature-img-container">
+              <!-- Using generated 3D image -->
+              <img src="assets/savings_jar_3d.png" alt="Savings Jar Illustration" class="feature-img">
+            </div>
+            <h3>Savings Jar with Goals</h3>
+            <p>Dreaming of a new keyboard, concert ticket, or trip to Goa? Set goal targets and watch your digital clay jar fill up as you auto-save spare change.</p>
+          </div>
+          
+          <!-- Feature 3 -->
+          <div class="feature-card">
+            <div class="feature-img-container">
+              <!-- Using generated 3D image -->
+              <img src="assets/smart_tips_3d.png" alt="Smart Nudges Illustration" class="feature-img">
+            </div>
+            <h3>Smart Nudges</h3>
+            <p>Context-aware budgeting reminders that aren't preachy. "You've spent ₹400 on auto rides this week. Try the metro and save ₹180?"</p>
+          </div>
+
+          <!-- Feature 4 (Spans 2 columns on desktop) -->
+          <div class="feature-card span-two">
+            <div class="feature-img-container">
+              <!-- SVG Ledger illustration mockup -->
+              <svg viewBox="0 0 300 150" style="width: 100%; height: 100%; background-color:#188c83;" stroke="var(--border-color)" stroke-width="3">
+                <rect x="20" y="20" width="260" height="110" rx="12" fill="var(--white)" />
+                <line x1="30" y1="55" x2="270" y2="55" stroke="var(--border-color)" stroke-width="2" />
+                <text x="35" y="45" font-family="Fredoka" font-weight="bold" font-size="14" fill="var(--primary-teal)">Today's Spend Logs</text>
+                
+                <circle cx="45" cy="75" r="10" fill="var(--accent-terracotta-light)" stroke="var(--border-color)" stroke-width="2"/>
+                <text x="45" y="79" font-size="10" text-anchor="middle">☕</text>
+                <text x="65" y="78" font-family="Plus Jakarta Sans" font-weight="bold" font-size="11" fill="var(--text-dark)">Chai & Samosa</text>
+                <text x="260" y="78" font-family="Fredoka" font-weight="bold" font-size="12" text-anchor="end" fill="var(--accent-terracotta)">- ₹45</text>
+
+                <circle cx="45" cy="108" r="10" fill="var(--accent-gold-light)" stroke="var(--border-color)" stroke-width="2"/>
+                <text x="45" y="112" font-size="10" text-anchor="middle">🛺</text>
+                <text x="65" y="111" font-family="Plus Jakarta Sans" font-weight="bold" font-size="11" fill="var(--text-dark)">Auto Ride to Campus</text>
+                <text x="260" y="111" font-family="Fredoka" font-weight="bold" font-size="12" text-anchor="end" fill="var(--accent-terracotta)">- ₹60</text>
+              </svg>
+            </div>
+            <div>
+              <h3>Two-Tap Ledger Tracking</h3>
+              <p>Forget scrolling through lists of budget categories. Just type "45 chai" or "60 auto" on the quick ledger, and Bahi handles the math and logs it instantly under the right cycle tags.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works-section section-padding" id="how-it-works">
+      <div class="container text-center">
+        <div class="how-header">
+          <span class="clay-badge gold">Simple 3-Step Flow</span>
+          <h2>Getting Bahi set up is easy</h2>
+          <p>Here is how Bahi transforms your spending routine in three steps:</p>
+        </div>
+        
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          
+          <!-- Step 1 -->
+          <div class="timeline-step">
+            <div class="step-number">1</div>
+            <div class="step-card">
+              <h3>Establish your pocket money cycle</h3>
+              <p>Input your pocket money allowance and the date you receive it (e.g. 1st or 5th of every month) to lock in your active cycle days.</p>
+              <div class="step-mini-mockup">📅 Recurrent Cycle: 1st to 30th</div>
+            </div>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="timeline-step">
+            <div class="step-number">2</div>
+            <div class="step-card">
+              <h3>Auto-deduct fixed bills</h3>
+              <p>Select or add custom fixed bills like your hostel rent, local train pass, mobile plan, or gym fees. Bahi auto-reserves them instantly.</p>
+              <div class="step-mini-mockup">🔒 Reserved: ₹1,898 (Gym + Phone + Spotify)</div>
+            </div>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="timeline-step">
+            <div class="step-number">3</div>
+            <div class="step-card">
+              <h3>Follow your daily spending limit</h3>
+              <p>Open the app daily to see your "Safe to Spend Today" amount. Spend less, and watch the surplus accumulate in your Savings Jar!</p>
+              <div class="step-mini-mockup">🚀 Daily Limit: ₹175 (Auto Updates)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots / Showcase Gallery -->
+    <section class="showcase-section section-padding" id="preview">
+      <div class="container text-center">
+        <div class="showcase-header">
+          <span class="clay-badge">App Walkthrough</span>
+          <h2>Take a look inside the Bahi App</h2>
+          <p>Beautiful screens with zero clutter, designed for quick operations on the go.</p>
+        </div>
+
+        <div class="showcase-gallery">
+          <!-- Mockup 1: Dashboard -->
+          <div class="mockup-card card-left">
+            <div class="mockup-inner">
+              <div class="screen-header">
+                <span class="screen-logo">bahi</span>
+                <div class="screen-profile"></div>
+              </div>
+              <div class="screen-body">
+                <div class="screen-card-allowance">
+                  <span class="screen-card-sub">SAFE TO SPEND TODAY</span>
+                  <div class="screen-card-val" id="mock-safe-val">₹185</div>
+                  <div class="screen-pacer-bar">
+                    <div class="screen-pacer-fill"></div>
+                  </div>
+                  <p style="font-size: 0.7rem; margin-top: 8px; opacity: 0.9;">Cycle Ends in 18 days</p>
+                </div>
+                
+                <div class="mockup-tip-bubble">
+                  <div class="mockup-tip-header">💡 Daily guidance</div>
+                  "Chai budget is healthy today. You have room for a cafe trip!"
+                </div>
+
+                <div style="background-color: var(--white); border: 2px solid var(--border-color); border-radius: var(--radius-md); padding: 12px; font-size: 0.8rem; box-shadow: 3px 3px 0px var(--border-color);">
+                  <p style="font-weight: bold; margin-bottom: 6px; font-size: 0.85rem;">Recent Spends</p>
+                  <div style="display:flex; justify-content:space-between; margin-bottom: 4px;">
+                    <span>🚇 Metro</span>
+                    <strong>- ₹40</strong>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span>🍪 Samosa</span>
+                    <strong>- ₹20</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mockup 2: Savings Jar -->
+          <div class="mockup-card card-center">
+            <div class="mockup-inner">
+              <div class="screen-header">
+                <span class="screen-logo" style="color: var(--accent-terracotta);">savings jar</span>
+                <div class="screen-profile" style="background-color: var(--primary-teal);"></div>
+              </div>
+              <div class="screen-body" style="justify-content: space-between;">
+                <div class="mockup-jar-container">
+                  <!-- SVG Jar Visualizer -->
+                  <svg class="mockup-jar-svg" viewBox="0 0 100 120" stroke="var(--border-color)" stroke-width="3" fill="none">
+                    <!-- Glass Body -->
+                    <path d="M25,20 L75,20 C85,20 85,25 80,30 L75,45 C85,60 85,90 75,110 L25,110 C15,90 15,60 25,45 L20,30 C15,25 15,20 25,20 Z" fill="rgba(255,255,255,0.7)"/>
+                    <!-- Jar Lid -->
+                    <rect x="30" y="10" width="40" height="10" rx="4" fill="var(--accent-gold)" stroke="var(--border-color)" stroke-width="3"/>
+                    <!-- Jar Water/Savings level (Dynamic height via SVG overlay) -->
+                    <path d="M20,70 Q50,65 80,70 L75,108 L25,108 Z" fill="var(--accent-gold)" stroke="var(--border-color)" stroke-width="2" style="opacity: 0.85;"/>
+                    <circle cx="50" cy="55" r="10" fill="var(--white)" stroke="var(--border-color)" stroke-width="2"/>
+                    <text x="50" y="59" font-family="Fredoka" font-weight="bold" font-size="12" text-anchor="middle" fill="var(--border-color)">₹</text>
+                  </svg>
+                  <span style="font-family: var(--font-heading); font-size: 1.1rem; color: var(--primary-teal);">Goa Trip Jar</span>
+                  <span style="font-size: 0.8rem; color: var(--text-light);">₹3,200 saved of ₹8,000</span>
+                </div>
+                
+                <div style="background-color: var(--primary-teal-bg); border: 2px solid var(--border-color); border-radius: var(--radius-md); padding: 10px; font-size: 0.75rem; text-align: center; font-weight: bold; border-style: dashed;">
+                  ✨ Toss ₹100 change in jar today?
+                  <button class="clay-button btn-outline" style="padding: 6px 12px; font-size: 0.75rem; margin-top: 6px; box-shadow: 2px 2px 0px var(--border-color); width: 100%;">Yes, round it up!</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mockup 3: Smart Nudges -->
+          <div class="mockup-card card-right">
+            <div class="mockup-inner">
+              <div class="screen-header">
+                <span class="screen-logo" style="color: var(--accent-gold-dark);">smart tips</span>
+                <div class="screen-profile" style="background-color: var(--accent-terracotta);"></div>
+              </div>
+              <div class="screen-body">
+                <p style="font-size: 0.8rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">This week's nudges</p>
+                
+                <div class="mockup-tip-bubble" style="background-color: var(--accent-terracotta-light); border-color: var(--border-color);">
+                  <div class="mockup-tip-header" style="color: var(--accent-terracotta);">🔥 Samosa Streak Detected</div>
+                  You have logged samosas 4 days in a row! Save ₹80 by skipping tomorrow or sharing with a buddy.
+                </div>
+
+                <div class="mockup-tip-bubble">
+                  <div class="mockup-tip-header">💡 Commute Hack</div>
+                  Auto ride costs are up 30% this week. Walking to the metro station will shave ₹150 off your costs!
+                </div>
+
+                <div class="mockup-tip-bubble" style="background-color: var(--primary-teal-bg); border-color: var(--border-color);">
+                  <div class="mockup-tip-header" style="color: var(--primary-teal);">🎉 Jar Milestones</div>
+                  Your 'Goa Trip' jar is 40% full! Keep it up, you are pacing 3 days ahead of schedule.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA Section -->
+    <section class="download-cta" id="download">
+      <div class="container">
+        <div class="cta-box">
+          <span class="clay-badge gold" style="margin-bottom: 24px;">Start Pacing Today</span>
+          <h2>Pocket money, sorted. <br>Download Bahi for free.</h2>
+          <p>Get daily tracking, savings goals, and smart student-centric suggestions. Built for Android & iOS. No credit card, no complex registrations.</p>
+          
+          <div class="download-badges">
+            <!-- Mock Google Play Badge -->
+            <a href="#" class="download-badge-btn" id="play-store-btn">
+              <svg viewBox="0 0 24 24">
+                <path d="M3,5.277L13.4,12L3,18.723C2.8,18.623,2.6,18.323,2.6,18L2.6,6C2.6,5.677,2.8,5.377,3,5.277 M15,13l3.667-2.333L14.333,8.333 M3.6,4L14.667,11L18.667,15L3.6,20 M21,12l-2.333,1.667L15,11l3.667-2.333"/>
+              </svg>
+              <div class="download-badge-text">
+                <span>GET IT ON</span>
+                <strong>Google Play</strong>
+              </div>
+            </a>
+
+            <!-- Mock App Store Badge -->
+            <a href="#" class="download-badge-btn" id="app-store-btn">
+              <svg viewBox="0 0 24 24">
+                <path d="M18.71,19.5C17.88,20.74 17,21.95 15.66,21.97C14.32,22 13.89,21.18 12.37,21.18C10.84,21.18 10.37,21.95 9.1,22C7.79,22.05 6.8,20.68 5.96,19.47C4.25,17 2.94,12.45 4.7,9.39C5.57,7.87 7.13,6.91 8.82,6.88C10.1,6.86 11.32,7.75 12.11,7.75C12.89,7.75 14.37,6.68 15.92,6.84C16.57,6.87 18.39,7.1 19.56,8.82C19.47,8.88 17.39,10.1 17.41,12.63C17.44,15.65 20.06,16.66 20.1,16.67C20.08,16.74 19.67,18.11 18.71,19.5M15.97,4.17C16.63,3.37 17.07,2.28 16.95,1C16,1.04 14.9,1.6 14.24,2.38C13.68,3.04 13.19,4.14 13.34,5.39C14.39,5.47 15.4,4.88 15.97,4.17Z"/>
+              </svg>
+              <div class="download-badge-text">
+                <span>Download on the</span>
+                <strong>App Store</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>bahi</h3>
+        <p>Bahi is a playful budget pacer and tracker created to help Indian students learn smart money habits early. Never go broke mid-month again.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="index.html#problems">Struggle Calculator</a></li>
+          <li><a href="index.html#pacer">Safe To Spend</a></li>
+          <li><a href="features.html">Savings Jars</a></li>
+          <li><a href="index.html#download">Download App</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy.html">Student Privacy</a></li>
+          <li><a href="faq.html">Support FAQs</a></li>
+          <li><a href="contact.html">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Bahi App. Built with ❤️ for college students. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon" aria-label="Twitter">
+          <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

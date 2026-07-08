@@ -1,0 +1,6 @@
+{
+  "appId": "com.bahi.tracker",
+  "appName": "Bahi",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}

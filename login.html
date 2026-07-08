@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Bahi Pocket Pacing App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-cream">
+
+  <div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 20px;">
+    <div class="clay-card" style="max-width: 440px; width: 100%; text-align: center; background-color: var(--white); padding: 32px 24px; box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--border-color);">
+      
+      <!-- App Branding Logo header -->
+      <div style="margin-bottom: 24px; display: flex; flex-direction: column; align-items: center;">
+        <svg viewBox="0 0 512 512" style="width: 72px; height: 72px; fill: var(--accent-terracotta); filter: drop-shadow(3px 3px 0px var(--text-dark)); margin-bottom: 12px;">
+          <path d="M424 236.4c-6.8 0-13.3 1-19.5 2.8C382.7 137.9 297.2 64 192 64 86 64 0 150 0 256c0 58.7 26.5 111.1 68.5 146.4L51.2 448c-3.1 6.2-.5 13.8 5.7 16.9 2.1 1 4.3 1.5 6.5 1.5 4.3 0 8.5-2 11-5.7l22.6-33.9c14.2 5.5 29.3 9.4 45 11.4l12.7 38c2.1 6.2 8.7 9.8 14.9 8.2 6.7-1.5 10.8-8.2 9.3-14.9l-11.6-34.9c9.3.4 18.7.6 28.2.6s18.9-.2 28.2-.6l-11.6 34.9c-1.5 6.7 2.6 13.4 9.3 14.9 1 .2 2.1.3 3.1.3 5.4 0 10.4-3.6 11.8-8.5l12.7-38c15.7-2 30.8-5.9 45-11.4l22.6 33.9c2.5 3.7 6.7 5.7 11 5.7 2.2 0 4.4-.5 6.5-1.5 6.2-3.1 8.8-10.7 5.7-16.9l-17.3-45.6c42-35.3 68.5-87.7 68.5-146.4 0-8.2-.5-16.3-1.5-24.3 16.7 2.8 33.9-1.8 46.5-12.8 16.3-14.2 21.6-37.4 12.8-56.9-4.2-9.4-12.2-16.4-21.7-19.7 0-.7.1-1.3.1-2 0-9.9-8.1-18-18-18zm-248 75.6c-13.3 0-24-10.7-24-24s10.7-24 24-24 24 10.7 24 24-10.7 24-24 24z"/>
+        </svg>
+        <h2 style="font-family: var(--font-heading); font-size: 2.2rem; color: var(--primary-teal); margin: 0;">Welcome Back!</h2>
+        <p style="color: var(--text-light); font-size: 0.95rem; margin-top: 6px;" id="login-subtitle">Please authenticate to access your pocket tracker desk</p>
+      </div>
+
+      <!-- Credentials Login Form -->
+      <form id="standalone-login-form" style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" class="form-input" placeholder="e.g. rahul_sharma" required style="width: 100%;">
+        </div>
+
+        <div class="form-group" style="text-align: left; margin: 0;">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="Enter password" required style="width: 100%;">
+        </div>
+
+        <button type="submit" class="clay-button btn-teal" style="width: 100%; margin-top: 10px; font-size: 1.1rem; padding: 12px; cursor: pointer; box-shadow: 3px 3px 0px var(--border-color);">Log In 🚀</button>
+      </form>
+
+      <!-- Footer switch links -->
+      <div style="margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--gray-light); font-size: 0.9rem; color: var(--text-light);">
+        New to Bahi? <a href="signup.html" style="color: var(--primary-teal); font-weight: bold; text-decoration: underline;">Create an Account</a>
+      </div>
+      
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const USERS_DB_KEY = 'bahi_users_db';
+      const ACTIVE_USER_KEY = 'bahi_active_username';
+
+      // If a user has an active session, send them straight to dashboard
+      const activeUser = sessionStorage.getItem(ACTIVE_USER_KEY);
+      if (activeUser) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+
+      // Check if there are ANY registered accounts at all on this device
+      const dbRaw = localStorage.getItem(USERS_DB_KEY);
+      let db = {};
+      let hasAnyAccounts = false;
+      if (dbRaw) {
+        try {
+          db = JSON.parse(dbRaw) || {};
+          if (Object.keys(db).length > 0) {
+            hasAnyAccounts = true;
+          }
+        } catch (e) {
+          console.error("Error loading users database:", e);
+        }
+      }
+
+      if (!hasAnyAccounts) {
+        // Automatically direct first-time device visits to signup
+        window.location.href = 'signup.html';
+        return;
+      }
+
+      const loginForm = document.getElementById('standalone-login-form');
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const usernameInput = document.getElementById('login-username');
+        const usernameVal = usernameInput.value.trim();
+        const passwordVal = document.getElementById('login-password').value.trim();
+
+        if (!usernameVal || !passwordVal) return;
+
+        const usernameKey = usernameVal.toLowerCase();
+        const userState = db[usernameKey];
+
+        if (userState) {
+          if (passwordVal === userState.password) {
+            // Apply their individual theme settings to page
+            if (userState.theme === 'dark') {
+              document.body.classList.add('dark-theme');
+            } else {
+              document.body.classList.remove('dark-theme');
+            }
+            
+            // Set active session
+            sessionStorage.setItem(ACTIVE_USER_KEY, userState.username);
+            window.location.href = 'dashboard.html';
+          } else {
+            alert("Invalid username or password. Please try again!");
+          }
+        } else {
+          alert("Account profile not found. Please click 'Create an Account' to sign up!");
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>
