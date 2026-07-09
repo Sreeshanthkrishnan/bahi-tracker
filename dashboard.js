@@ -1003,6 +1003,107 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Settings Tab: Backup Handler
+  const backupBtn = document.getElementById('settings-backup-btn');
+  if (backupBtn) {
+    backupBtn.addEventListener('click', () => {
+      try {
+        const dbRaw = localStorage.getItem(USERS_DB_KEY) || '{}';
+        // Parse to ensure it is valid JSON before exporting
+        const parsed = JSON.parse(dbRaw);
+        const dataStr = JSON.stringify(parsed, null, 2);
+        
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        
+        const today = new Date().toISOString().split('T')[0];
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `bahi_backup_${today}.json`;
+        document.body.appendChild(link);
+        link.click();
+        
+        // Clean up
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert("Failed to export backup: " + err.message);
+      }
+    });
+  }
+
+  // Settings Tab: Restore Trigger & File Input Handler
+  const restoreTrigger = document.getElementById('settings-restore-trigger');
+  const restoreInput = document.getElementById('settings-restore-input');
+
+  if (restoreTrigger && restoreInput) {
+    restoreTrigger.addEventListener('click', () => {
+      restoreInput.click();
+    });
+
+    restoreInput.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (!confirm("Are you absolutely sure you want to restore data from this backup? This will completely overwrite all local accounts, balances, logs, jars, and earmarks on this device. This action cannot be undone.")) {
+        // Reset file input
+        restoreInput.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const contents = e.target.result;
+          const parsed = JSON.parse(contents);
+
+          // Validate backup structure
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error("Invalid backup format. File must contain a database object.");
+          }
+
+          // Validate key fields for each user key inside the object
+          for (const userKey in parsed) {
+            const userObj = parsed[userKey];
+            if (typeof userObj !== 'object' || userObj === null) {
+              throw new Error(`Invalid data format for user profile: ${userKey}`);
+            }
+            if (typeof userObj.username !== 'string' || !Array.isArray(userObj.logs) || !Array.isArray(userObj.jars) || !Array.isArray(userObj.bills)) {
+              throw new Error(`Data format validation failed: profile '${userKey}' is missing required fields (username, logs, jars, or bills).`);
+            }
+          }
+
+          // Save to localStorage
+          localStorage.setItem(USERS_DB_KEY, JSON.stringify(parsed));
+
+          // Reset file input
+          restoreInput.value = '';
+
+          // Check if active user session is still valid in the new DB
+          const usernameKey = activeUser.toLowerCase();
+          if (parsed[usernameKey]) {
+            alert("Database successfully restored! Reloading page...");
+            window.location.reload();
+          } else {
+            alert("Database restored successfully, but your current active user profile is not found in the backup. Logging out...");
+            sessionStorage.removeItem(ACTIVE_USER_KEY);
+            window.location.href = 'login.html';
+          }
+        } catch (err) {
+          alert("Error restoring database: " + err.message);
+          restoreInput.value = '';
+        }
+      };
+
+      reader.onerror = () => {
+        alert("Failed to read the file.");
+        restoreInput.value = '';
+      };
+
+      reader.readAsText(file);
+    });
+  }
+
   // --- INITIALIZE APPLICATION RUN ---
   function renderDashboardUI() {
     const data = calculatePacingData();

@@ -424,6 +424,16 @@
         </div>
 
         <div style="border-top: 2px solid var(--gray-light); margin-top: 24px; padding-top: 24px;">
+          <h3 style="color: var(--primary-teal); font-size: 1.2rem; margin-bottom: 10px;">Backup & Restore</h3>
+          <p style="color: var(--text-light); font-size: 0.85rem; margin-bottom: 16px;">Download a backup file of all accounts and transaction data, or restore from a previously saved backup file.</p>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <button type="button" class="clay-button btn-teal" id="settings-backup-btn" style="width: 100%; font-size: 0.95rem; padding: 12px; cursor: pointer; box-shadow: 2px 2px 0px var(--border-color);">📥 Download Backup File</button>
+            <button type="button" class="clay-button btn-outline" id="settings-restore-trigger" style="width: 100%; font-size: 0.95rem; padding: 12px; cursor: pointer; box-shadow: 2px 2px 0px var(--border-color);">📤 Restore Data from File</button>
+            <input type="file" id="settings-restore-input" accept=".json" style="display: none;">
+          </div>
+        </div>
+
+        <div style="border-top: 2px solid var(--gray-light); margin-top: 24px; padding-top: 24px;">
           <h3 style="color: var(--accent-terracotta); font-size: 1.2rem; margin-bottom: 10px;">Danger Zone</h3>
           <p style="color: var(--text-light); font-size: 0.85rem; margin-bottom: 16px;">Wiping data resets all pocket money configurations, goal jars, and spends ledger logs permanently. This cannot be undone.</p>
           <button class="clay-button btn-terracotta" id="danger-reset-btn" style="width: 100%; font-size: 0.95rem; padding: 12px;">Wipe All Data & Start Over</button>
